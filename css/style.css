@@ -12,14 +12,30 @@ body {
 }
 
 .display_container {
-  border: 2px solid white;
+  display: flex;
+  column-gap: 5px;
   width: 100%;
-  border: 3px solid black;
   border-radius: 10px;
 }
 
+.result,
 .display {
+  width: 85%;
+  height: 40px;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 30px;
+}
+
+.result {
   width: 100%;
+  border: 3px solid black;
+  color: crimson;
+}
+
+.display_operator {
+  width: 15%;
   height: 40px;
   padding: 10px;
   border: none;
@@ -62,7 +78,7 @@ body {
 }
 
 .calc_btn:hover {
-  transform: scale(0.98);
+  transform: scale(0.9);
 }
 
 .func_btn {
@@ -79,4 +95,8 @@ body {
 #btnEqual {
   background-color: black;
   color: ghostwhite;
+}
+
+.pressed {
+  transform: scale(0.9);
 }

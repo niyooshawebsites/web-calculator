@@ -9,34 +9,57 @@
   </head>
   <body>
     <div class="container">
+      <input type="text" class="result" id="result" readonly />
       <div class="display_container">
-        <input type="text" class="display" id="display" readonly />
+        <input
+          type="text"
+          class="display"
+          id="display"
+          placeholder="Enter number"
+          readonly
+        />
+        <input
+          type="text"
+          class="display_operator"
+          id="display_operator"
+          readonly
+        />
       </div>
       <div class="btn_container">
         <div class="btn_row">
-          <button class="calc_btn" id="btn7">7</button>
-          <button class="calc_btn" id="btn8">8</button>
-          <button class="calc_btn" id="btn9">9</button>
-          <button class="calc_btn func_btn" id="btnAc">AC</button>
+          <button class="calc_btn" id="btn7" data-key="7">7</button>
+          <button class="calc_btn" id="btn8" data-key="8">8</button>
+          <button class="calc_btn" id="btn9" data-key="9">9</button>
+          <button class="calc_btn func_btn" id="btnAc" data-key="Escape">
+            AC
+          </button>
         </div>
         <div class="btn_row">
-          <button class="calc_btn" id="btn4">4</button>
-          <button class="calc_btn" id="btn5">5</button>
-          <button class="calc_btn" id="btn6">6</button>
-          <button class="calc_btn func_btn" id="btnMultiply">*</button>
+          <button class="calc_btn" id="btn4" data-key="4">4</button>
+          <button class="calc_btn" id="btn5" data-key="5">5</button>
+          <button class="calc_btn" id="btn6" data-key="6">6</button>
+          <button class="calc_btn func_btn" id="btnMultiply" data-key="*">
+            *
+          </button>
         </div>
         <div class="btn_row">
-          <button class="calc_btn" id="btn1">1</button>
-          <button class="calc_btn" id="btn2">2</button>
-          <button class="calc_btn" id="btn3">3</button>
-          <button class="calc_btn func_btn" id="btnDivide">/</button>
+          <button class="calc_btn" id="btn1" data-key="1">1</button>
+          <button class="calc_btn" id="btn2" data-key="2">2</button>
+          <button class="calc_btn" id="btn3" data-key="3">3</button>
+          <button class="calc_btn func_btn" id="btnDivide" data-key="/">
+            /
+          </button>
         </div>
         <div class="btn_row">
-          <button class="calc_btn" id="btn0">0</button>
-          <button class="calc_btn" id="btn0">.</button>
-          <button class="calc_btn func_btn" id="btnAdd">+</button>
-          <button class="calc_btn func_btn" id="btnSubtract">-</button>
-          <button class="calc_btn func_btn" id="btnEqual">=</button>
+          <button class="calc_btn" id="btn0" data-key="0">0</button>
+          <button class="calc_btn" id="btnDecimal" data-key=".">.</button>
+          <button class="calc_btn func_btn" id="btnAdd" data-key="+">+</button>
+          <button class="calc_btn func_btn" id="btnSubtract" data-key="-">
+            -
+          </button>
+          <button class="calc_btn func_btn" id="btnEqual" data-key="=">
+            =
+          </button>
         </div>
       </div>
     </div>

@@ -1,60 +1,72 @@
 // number buttons
-const btn1 = document.querySelector("#btn1");
-const btn2 = document.querySelector("#btn2");
-const btn3 = document.querySelector("#btn3");
-const btn4 = document.querySelector("#btn4");
-const btn5 = document.querySelector("#btn5");
-const btn6 = document.querySelector("#btn6");
-const btn7 = document.querySelector("#btn7");
-const btn8 = document.querySelector("#btn8");
-const btn9 = document.querySelector("#btn9");
+// const btn0 = document.querySelector("#btn0");
+// const btn1 = document.querySelector("#btn1");
+// const btn2 = document.querySelector("#btn2");
+// const btn3 = document.querySelector("#btn3");
+// const btn4 = document.querySelector("#btn4");
+// const btn5 = document.querySelector("#btn5");
+// const btn6 = document.querySelector("#btn6");
+// const btn7 = document.querySelector("#btn7");
+// const btn8 = document.querySelector("#btn8");
+// const btn9 = document.querySelector("#btn9");
 
-// functional buttons
-const btnAc = document.querySelector("#btnAc");
-const btnMultiply = document.querySelector("#btnMultiply");
-const btnDivide = document.querySelector("#btnDivide");
-const btnEqual = document.querySelector("#btnEqual");
-const btnSubtract = document.querySelector("#btnSubtract");
-const btnAdd = document.querySelector("#btnAdd");
+// // functional buttons
+// const btnAc = document.querySelector("#btnAc");
+// const btnMultiply = document.querySelector("#btnMultiply");
+// const btnDivide = document.querySelector("#btnDivide");
+// const btnEqual = document.querySelector("#btnEqual");
+// const btnSubtract = document.querySelector("#btnSubtract");
+// const btnAdd = document.querySelector("#btnAdd");
 
 // display
-const display = document.querySelector("#display");
+const displayOperand = document.querySelector("#display");
+const displayOperator = document.querySelector("#display_operator");
+const displayResult = document.querySelector("#result");
 
-let firstOperand = null;
-let operator = null;
+let operand = "";
+let operator = "";
+let result = "";
 
 const appendNumber = (num) => {
-  display.value += num;
+  displayOperand.value += num;
 };
 
 const chooseOperator = (op) => {
-  firstOperand = display.value;
+  operand = displayOperand.value;
+  if (displayOperand.value && displayOperator.value) {
+    calculate(displayOperator.value);
+  } else if (displayOperand.value) {
+    displayResult.value = operand;
+  }
   operator = op;
-  display.value = "";
+  displayOperand.value = "";
+  displayOperator.value = operator;
 };
 
-const calculate = () => {
-  const secondOperand = display.value;
-  let result;
+const calculate = (operatorValue = "") => {
+  const nextOperand = displayOperand.value;
+  let result = displayResult.value;
 
   if (operator == "+") {
-    result = parseFloat(firstOperand) + parseFloat(secondOperand);
+    result = parseFloat(result) + parseFloat(nextOperand);
     console.log(result);
   } else if (operator == "-") {
-    result = parseFloat(firstOperand) - parseFloat(secondOperand);
+    result = parseFloat(result) - parseFloat(nextOperand);
   } else if (operator == "*") {
-    result = parseFloat(firstOperand) * parseFloat(secondOperand);
+    result = parseFloat(result) * parseFloat(nextOperand);
   } else if (operator == "/") {
-    result = parseFloat(firstOperand) / parseFloat(secondOperand);
+    result = parseFloat(result) / parseFloat(nextOperand);
   }
 
   if (!Number.isInteger(result)) {
-    display.value = result.toFixed(12);
+    displayResult.value = result.toFixed(12);
+    displayOperand.value = "";
+    displayOperator.value = "";
   } else {
-    display.value = result;
+    displayResult.value = result;
+    displayOperand.value = "";
+    displayOperator.value = "";
   }
-
-  //   display.value = result;
 };
 
 const deleteLastDigit = () => {
@@ -62,18 +74,31 @@ const deleteLastDigit = () => {
 };
 
 const clearDisplay = () => {
-  display.value = "";
-  firstOperand = null;
-  operator = null;
+  displayOperand.value = "";
+  operator = "";
+  displayOperator.value = "";
+  displayResult.value = "";
 };
 
 // event listeners for number buttons
 document.addEventListener("keydown", (e) => {
   const key = e.key;
 
+  const btn = document.querySelector(`[data-key="${key}"]`);
+
+  if (btn) {
+    btn.classList.add("pressed");
+
+    document.addEventListener("keyup", () => {
+      btn.classList.remove("pressed");
+    });
+    // setTimeout(() => {
+    //   btn.classList.remove("pressed");
+    // }, 150);
+  }
+
   // Number keys (0-9)
   if ((key >= "0" && key <= "9") || key == ".") {
-    
     appendNumber(key);
   }
 
